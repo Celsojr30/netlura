@@ -1,0 +1,209 @@
+/* Estilos inspirados na Netflix */
+
+/* Variáveis CSS para temas */
+:root {
+    --bg-color: #000; /* fundo escuro */
+    --text-color: #fff; /* texto branco */
+    --border-color: #fff; /* borda branca */
+}
+
+/* Classe para light mode */
+.light-mode {
+    --bg-color: #fff; /* fundo claro */
+    --text-color: #000; /* texto preto */
+    --border-color: #000; /* borda preta */
+}
+
+body {
+    /* cor de fundo escura tipo Netflix */
+    background-color: var(--bg-color); /* cor principal */
+    /* texto em branco para contraste alto */
+    color: var(--text-color); /* cor do texto */
+    /* fonte moderna e legível */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* tipografia */
+    /* remove margens padrão do navegador */
+    margin: 0; /* sem margem */
+    /* remove espaçamento interno padrão */
+    padding: 0; /* sem padding */
+    /* altura completa da janela para centralização vertical */
+    height: 100vh; /* altura total */
+    /* uso de flexbox para alinhar conteúdo centralizada */
+    display: flex; /* layout flex */
+    justify-content: center; /* centraliza horizontal */
+    align-items: center; /* centraliza vertical */
+}
+
+main {
+    /* alinha texto ao centro */
+    text-align: center; /* centraliza texto */
+    /* largura máxima para não esticar demais em telas grandes */
+    max-width: 800px; /* limite maximo */
+    /* usa toda a largura disponível até max-width */
+    width: 100%; /* largura completa */
+}
+
+#theme-toggle {
+    /* botão de toggle */
+    background-color: var(--bg-color); /* fundo igual ao body */
+    color: var(--text-color); /* texto igual ao body */
+    border: 2px solid var(--border-color); /* borda */
+    padding: 0.5rem; /* padding interno reduzido */
+    font-size: 1.5rem; /* tamanho maior para ícone */
+    cursor: pointer; /* cursor de mão */
+    margin-bottom: 1rem; /* margem inferior */
+    border-radius: 50%; /* botão circular */
+    width: 50px; /* largura fixa */
+    height: 50px; /* altura fixa */
+    display: flex; /* flex para centralizar ícone */
+    align-items: center; /* centraliza vertical */
+    justify-content: center; /* centraliza horizontal */
+    transition: background-color 0.3s ease, transform 0.2s ease; /* transições */
+}
+
+#theme-toggle:hover {
+    /* hover do botão */
+    background-color: var(--text-color); /* fundo invertido */
+    color: var(--bg-color); /* texto invertido */
+    transform: scale(1.1); /* efeito zoom */
+}
+
+h1 {
+    /* tamanho grande para título principal */
+    font-size: 3rem; /* fonte grande */
+    /* separação abaixo do título */
+    margin-bottom: 2rem; /* espaçamento inferior */
+    /* peso de fonte mais leve */
+    font-weight: 300; /* peso leve */
+}
+
+.profiles {
+    /* remove marcadores de lista */
+    list-style: none; /* sem bullets */
+    /* remove espaçamento interno da lista */
+    padding: 0; /* sem padding */
+    /* usa flexbox para distribuir perfis em linha */
+    display: flex; /* layout flex */
+    justify-content: center; /* centraliza conteúdo */
+    /* espaço entre cada item */
+    gap: 2rem; /* espaço entre perfis */
+    /* permite quebrar linha em telas menores */
+    flex-wrap: wrap; /* quebra de linha */
+}
+
+.profile {
+    /* centra conteúdo de cada item */
+    text-align: center; /* centraliza texto */
+    /* cursor de mão para indicar clicável */
+    cursor: pointer; /* indica clique */
+    /* transição suave para transformações */
+    transition: transform 0.3s ease; /* animação de hover */
+}
+
+.profile:hover {
+    /* aumenta item ao passar mouse */
+    transform: scale(1.1); /* efeito zoom */
+}
+
+.profile img {
+    /* largura fixa para avatar */
+    width: 120px; /* largura da imagem */
+    /* altura fixa para avatar */
+    height: 120px; /* altura da imagem */
+    /* borda circular */
+    border-radius: 50%; /* imagem redonda */
+    /* mantém proporção correta da imagem cobrindo área */
+    object-fit: cover; /* corte da imagem */
+    /* borda invisível inicial para transição */
+    border: 3px solid transparent; /* borda transparente */
+    /* transição suave para mudança de borda */
+    transition: border-color 0.3s ease; /* animação de borda */
+}
+
+.profile:hover img {
+    /* borda clara ao passar mouse */
+    border-color: var(--border-color); /* borda dinâmica */
+}
+
+.profile p {
+    /* espaçamento acima do nome do perfil */
+    margin-top: 0.5rem; /* margem superior */
+    /* tamanho do texto do perfil */
+    font-size: 1.2rem; /* tamanho do texto */
+    /* peso de fonte mais leve */
+    font-weight: 300; /* peso leve */
+}
+
+/* Responsividade para tablets e celulares */
+@media (max-width: 1024px) {
+    h1 {
+        font-size: 2.5rem; /* título menor */
+        margin-bottom: 1.8rem; /* margem reduzida */
+    }
+
+    .profiles {
+        gap: 1.5rem; /* gap menor */
+    }
+
+    .profile img {
+        width: 100px; /* avatar menor */
+        height: 100px; /* avatar menor */
+    }
+
+    .profile p {
+        font-size: 1.1rem; /* texto menor */
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        height: auto; /* altura ajustável */
+        padding: 2rem 1rem; /* padding interno */
+    }
+
+    main {
+        width: 100%; /* largura total */
+        padding: 0 1rem; /* padding lateral */
+    }
+
+    h1 {
+        font-size: 2rem; /* título menor */
+        margin-bottom: 1.4rem; /* margem menor */
+    }
+
+    .profiles {
+        gap: 1rem; /* gap menor */
+    }
+
+    .profile img {
+        width: 90px; /* avatar menor */
+        height: 90px; /* avatar menor */
+    }
+
+    .profile p {
+        font-size: 1rem; /* texto menor */
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.6rem; /* título bem menor */
+        margin-bottom: 1rem; /* margem ajustada */
+    }
+
+    .profiles {
+        gap: 4rem; /* gap ainda ajustar */
+    }
+
+    .profile img {
+        width: 80px; /* avatar muito menor */
+        height: 80px; /* avatar muito menor */
+    }
+
+    .profile p {
+        font-size: 0.95rem; /* texto bem menor */
+    }
+
+    main {
+        margin-top: 6rem; /* margem superior para dispositivos menores */
+    }
+}

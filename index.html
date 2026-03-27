@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <button id="theme-toggle">☀️</button>
+        <h1>Quem está assistindo?</h1>
+        <ul class="profiles">
+            <li class="profile">
+                <a href="/catalogo/catalogo.html">
+                    <img src="/assets/perfil-1.jpg" alt="Personagem em estilo stop-motion de fantasia gótica, com grandes olhos arregalados e cabelos azuis, posicionado à frente de um cenário de mansão vitoriana distorcida e sombria.">
+                    <p>Perfil 1</p>
+                </a>
+            </li>
+            <li class="profile">
+                <a href="/catalogo/catalogo.html">
+                    <img src="/assets/perfil-2.jpg" alt="Personagem de animação em estilo stop-motion com grandes olhos expressivos, usando um boné azul e colete amarelo sobre fundo azul texturizado.">
+                    <p>Perfil 2</p>
+                </a>
+            </li>
+            <li class="profile">
+                <a href="/catalogo/catalogo.html">
+                    <img src="/assets/perfil-3.jpg" alt="Uma escultura detalhada em stop-motion de uma elfa steampunk com cabelo cacheado ruivo e um livro de constelações, contra um fundo azul texturizado.">
+                    <p>Perfil 3</p>
+                </a>
+            </li>
+            <li class="profile">
+                <a href="/catalogo/catalogo.html">
+                    <img src="/assets/perfil-4.jpg" alt="Uma escultura de argila de um homem velho com cabelo verde e óculos segurando um mapa astronômico e um livro com o símbolo de uma âncora, contra um fundo azul.">
+                    <p>Perfil 4</p>
+                </a>
+            </li>
+        </ul>
+    </main>
+    <script>
+  document.querySelectorAll('.profiles .profile a').forEach(link => {
+    link.addEventListener('click', function () {
+      const profile = this.closest('.profile');
+      const nome = profile.querySelector('p').textContent.trim();
+      const img = profile.querySelector('img').src;
+      localStorage.setItem('perfilAtivo', JSON.stringify({ nome, img }));
+      // deixa o link seguir o destino normalmente
+    });
+  });
+</script>
+<script src="script.js"></script>
+<script src="/js/index.js"></script>
+</body>
+</html>
